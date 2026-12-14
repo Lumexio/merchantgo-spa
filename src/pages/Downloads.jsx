@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Download, ShieldCheck } from 'lucide-react';
+import { Download } from 'lucide-react';
 import { trackKpi } from '../telemetry.js';
 import { useI18n } from '../locales/index.jsx';
 
@@ -108,11 +108,8 @@ export default function Downloads() {
                 {plat.desc}
               </p>
 
-              <div style={{ background: 'rgba(0,0,0,0.45)', padding: '12px 16px', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.06)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px' }}>
+              <div style={{ background: 'rgba(0,0,0,0.45)', padding: '12px 16px', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.06)', marginBottom: '24px' }}>
                 <span style={{ fontSize: '0.82rem', color: '#bbb', fontWeight: 700 }}>{t.downloads.buildTag}: <strong>{plat.version}</strong></span>
-                <span style={{ fontSize: '0.8rem', color: '#00ff66', display: 'flex', alignItems: 'center', gap: '4px', fontWeight: 700 }}>
-                  <ShieldCheck size={14} /> {t.downloads.mvpStatus}
-                </span>
               </div>
 
               <span style={{ fontSize: '0.82rem', color: 'var(--text-muted)', fontWeight: 800, textTransform: 'uppercase', display: 'block', marginBottom: '14px' }}>
@@ -151,10 +148,6 @@ export default function Downloads() {
               </div>
             </div>
 
-            <div style={{ paddingTop: '20px', borderTop: '1px solid var(--border-glass)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', color: 'var(--text-muted)', fontSize: '0.85rem' }}>
-              <span>{t.downloads.identity}</span>
-              <strong style={{ color: '#fff' }}>{t.downloads.domainData}</strong>
-            </div>
           </div>
         ))}
       </div>

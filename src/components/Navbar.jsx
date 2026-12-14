@@ -22,7 +22,7 @@ export default function Navbar() {
           </div>
           <div>
             <span style={{ fontSize: '1.4rem', fontWeight: 900, fontFamily: 'Outfit', display: 'block', color: '#fff', letterSpacing: '-0.02em' }}>
-              MERCHANT<span style={{ color: 'var(--primary-pos)' }}>GO</span> <span style={{ fontSize: '0.72rem', padding: '3px 8px', background: 'rgba(255, 107, 0, 0.18)', borderRadius: '6px', color: 'var(--primary-pos)', fontWeight: 800 }}>SaaS V2.0</span>
+              MERCHANT<span style={{ color: 'var(--primary-pos)' }}>GO</span>
             </span>
             <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>{t.nav.tagline} • <strong>{t.nav.taglineStrong}</strong></span>
           </div>

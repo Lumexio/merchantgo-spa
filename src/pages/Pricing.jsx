@@ -36,6 +36,10 @@ export default function Pricing() {
         </p>
       </div>
 
+      <p style={{ color: 'var(--text-muted)', textAlign: 'center', maxWidth: '720px', margin: '0 auto 40px', fontSize: '1rem' }}>
+        {t.pricing.soloTeam}
+      </p>
+
       {/* PLAN TIERS GRID */}
       <div className="responsive-grid-mobile" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(360px, 1fr))', gap: '32px', marginBottom: '80px' }}>
         {plans.map((p, idx) => (

@@ -30,9 +30,10 @@ export default function Downloads() {
   }, []);
 
   const releaseBinary = (release, label, extensions, event) => {
-    const asset = release?.assets?.find((candidate) =>
-      extensions.some((extension) => candidate.name.toLowerCase().endsWith(extension)),
-    );
+    // Releases also carry the bare app .exe and Squirrel stubs; the download is the Setup installer.
+    const asset = release?.assets
+      ?.filter((candidate) => extensions.some((extension) => candidate.name.toLowerCase().endsWith(extension)))
+      .sort((left, right) => Number(/setup/i.test(right.name)) - Number(/setup/i.test(left.name)))[0];
 
     return {
       label,

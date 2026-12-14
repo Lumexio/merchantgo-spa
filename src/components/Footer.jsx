@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { ShieldCheck, Database, ExternalLink, Coffee } from 'lucide-react';
 import { useI18n } from '../locales/index.jsx';
 
@@ -55,6 +56,11 @@ export default function Footer() {
 
       <div style={{ maxWidth: '1280px', margin: '0 auto', paddingTop: '32px', borderTop: '1px solid rgba(255, 255, 255, 0.05)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '16px', color: 'var(--text-muted)', fontSize: '0.85rem' }}>
         <span>{t.footer.rights}</span>
+        <nav aria-label={t.footer.legal} style={{ display: 'flex', gap: '16px' }}>
+          <Link to="/privacy" style={{ color: 'var(--text-muted)' }}>{t.legal.privacy.title}</Link>
+          <Link to="/terms" style={{ color: 'var(--text-muted)' }}>{t.legal.terms.title}</Link>
+          <Link to="/contact" style={{ color: 'var(--text-muted)' }}>{t.legal.contact.title}</Link>
+        </nav>
         <div style={{ display: 'flex', gap: '20px', alignItems: 'center' }}>
           <span style={{ color: '#00ff66', display: 'flex', alignItems: 'center', gap: '6px', fontWeight: 600 }}>
             <ShieldCheck size={16} /> {t.footer.scope}

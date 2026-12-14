@@ -11,7 +11,7 @@ describe('MerchantGo Marketing SPA Suite', () => {
   });
 
   it('renders all public SPA routes without crashing', () => {
-    const routes = ['/', '/pricing', '/downloads'];
+    const routes = ['/', '/pricing', '/downloads', '/privacy', '/terms', '/contact'];
 
     for (const route of routes) {
       let html = '';
@@ -25,6 +25,16 @@ describe('MerchantGo Marketing SPA Suite', () => {
 
       expect(html).toContain('MerchantGo');
     }
+  });
+
+  it('shows the legal pages with the support address and no unbuilt Overlord claims', () => {
+    const render = route => renderToString(<MemoryRouter initialEntries={[route]}><App /></MemoryRouter>);
+    expect(render('/privacy')).toContain('LFPDPPP');
+    expect(render('/terms')).toContain('Terms of Service');
+    expect(render('/contact')).toContain('support@merchantgo.store');
+    const pricing = render('/pricing');
+    expect(pricing).not.toMatch(/Google Drive backups|switcher|25 branches/i);
+    expect(pricing).toContain('Solo is just you');
   });
 
   it('trackKpi sends privacy-first event payload with product and sessionId', () => {

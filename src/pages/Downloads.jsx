@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Download, ShieldCheck } from 'lucide-react';
 import { trackKpi } from '../telemetry.js';
+import { useI18n } from '../locales/index.jsx';
 
 const RELEASE_REPOSITORIES = {
   desktop: 'merchantgo-desktop',
@@ -8,6 +9,7 @@ const RELEASE_REPOSITORIES = {
 };
 
 export default function Downloads() {
+  const { t } = useI18n();
   const [releases, setReleases] = useState({});
   const [releasesChecked, setReleasesChecked] = useState(false);
 
@@ -34,7 +36,7 @@ export default function Downloads() {
 
     return {
       label,
-      size: asset ? `${(asset.size / 1024 / 1024).toFixed(1)} MB` : releasesChecked ? 'Coming soon' : 'Checking…',
+      size: asset ? `${(asset.size / 1024 / 1024).toFixed(1)} MB` : releasesChecked ? t.downloads.comingSoon : t.downloads.checking,
       url: asset?.browser_download_url,
       unavailable: !asset,
       event,
@@ -43,33 +45,33 @@ export default function Downloads() {
 
   const platforms = [
     {
-      title: '🖥️ Desktop POS Console',
-      role: 'Lead Cashiers, Digital Shift Audits & El Corte General',
-      desc: 'Fast, reliable desktop console built for cashier registers and back-office management. Effortlessly generate digital receipts, Z-Report shift audit tickets, and track daily shift sales.',
-      version: releases.desktop?.tag_name || (releasesChecked ? 'No public release' : 'Checking GitHub…'),
+      title: t.downloads.desktopTitle,
+      role: t.downloads.desktopRole,
+      desc: t.downloads.desktopDesc,
+      version: releases.desktop?.tag_name || (releasesChecked ? t.downloads.noRelease : t.downloads.checkingGithub),
       binaries: [
-        releaseBinary(releases.desktop, 'Windows installer', ['.exe'], 'download_windows'),
-        releaseBinary(releases.desktop, 'Linux Debian', ['.deb'], 'download_linux'),
+        releaseBinary(releases.desktop, t.downloads.windows, ['.exe'], 'download_windows'),
+        releaseBinary(releases.desktop, t.downloads.linux, ['.deb'], 'download_linux'),
       ],
       color: 'var(--primary-pos)'
     },
     {
-      title: '📱 Waitstaff & Express Touch Tablet',
-      role: 'Floor Servers, Bartenders & Lone Food Truck Owners',
-      desc: 'Touch-optimized register app designed for high-speed dining room service and express mobile orders. Features a 4-digit PIN lock screen with auto-locking security after order commit.',
-      version: releases.mobile?.tag_name || (releasesChecked ? 'No public release' : 'Checking GitHub…'),
+      title: t.downloads.mobileTitle,
+      role: t.downloads.mobileRole,
+      desc: t.downloads.mobileDesc,
+      version: releases.mobile?.tag_name || (releasesChecked ? t.downloads.noRelease : t.downloads.checkingGithub),
       binaries: [
-        releaseBinary(releases.mobile, 'Android APK', ['.apk'], 'download_android'),
+        releaseBinary(releases.mobile, t.downloads.android, ['.apk'], 'download_android'),
       ],
       color: '#00ff66'
     },
     {
-      title: '🌐 Web Admin Dashboard & Home Analytics',
-      role: 'Venue Managers & After-Hours Owner Stats',
-      desc: 'No installation required. Access your menu engineering, SaaS seat provisioning, and after-hours executive analytics directly through any modern web browser.',
-      version: 'MVP deployment',
+      title: t.downloads.webTitle,
+      role: t.downloads.webRole,
+      desc: t.downloads.webDesc,
+      version: t.downloads.webVersion,
       binaries: [
-        { label: 'Hosted web dashboard', size: 'Available in browser', url: 'https://app.merchantgo.store', unavailable: false, event: 'launch_web_app' },
+        { label: t.downloads.webLabel, size: t.downloads.webSize, url: 'https://app.merchantgo.store', unavailable: false, event: 'launch_web_app' },
       ],
       color: '#38bdf8'
     }
@@ -80,13 +82,13 @@ export default function Downloads() {
 
       <div style={{ textAlign: 'center', marginBottom: '64px' }}>
         <span style={{ fontSize: '0.8rem', fontWeight: 800, color: '#38bdf8', background: 'rgba(56, 189, 248, 0.12)', padding: '6px 16px', borderRadius: '999px', textTransform: 'uppercase', letterSpacing: '0.05em', display: 'inline-block', marginBottom: '16px', border: '1px solid rgba(56, 189, 248, 0.35)' }}>
-          ● Client Availability
+          {t.downloads.badge}
         </span>
         <h1 style={{ fontSize: '3.6rem', marginBottom: '16px' }}>
-          Choose an Available MerchantGo Client
+          {t.downloads.title}
         </h1>
         <p style={{ color: 'var(--text-muted)', fontSize: '1.2rem', maxWidth: '720px', margin: '0 auto' }}>
-          The web application is hosted today. Native downloads appear automatically when verified assets are published through the client repositories.
+          {t.downloads.intro}
         </p>
       </div>
 
@@ -106,14 +108,14 @@ export default function Downloads() {
               </p>
 
               <div style={{ background: 'rgba(0,0,0,0.45)', padding: '12px 16px', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.06)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px' }}>
-                <span style={{ fontSize: '0.82rem', color: '#bbb', fontWeight: 700 }}>Build Tag: <strong>{plat.version}</strong></span>
+                <span style={{ fontSize: '0.82rem', color: '#bbb', fontWeight: 700 }}>{t.downloads.buildTag}: <strong>{plat.version}</strong></span>
                 <span style={{ fontSize: '0.8rem', color: '#00ff66', display: 'flex', alignItems: 'center', gap: '4px', fontWeight: 700 }}>
-                  <ShieldCheck size={14} /> MVP Status
+                  <ShieldCheck size={14} /> {t.downloads.mvpStatus}
                 </span>
               </div>
 
               <span style={{ fontSize: '0.82rem', color: 'var(--text-muted)', fontWeight: 800, textTransform: 'uppercase', display: 'block', marginBottom: '14px' }}>
-                Available Client Apps:
+                {t.downloads.availableApps}
               </span>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: '14px', marginBottom: '32px' }}>
@@ -149,15 +151,15 @@ export default function Downloads() {
             </div>
 
             <div style={{ paddingTop: '20px', borderTop: '1px solid var(--border-glass)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', color: 'var(--text-muted)', fontSize: '0.85rem' }}>
-              <span>Appwrite identity only</span>
-              <strong style={{ color: '#fff' }}>Domain data on the VPS backend</strong>
+              <span>{t.downloads.identity}</span>
+              <strong style={{ color: '#fff' }}>{t.downloads.domainData}</strong>
             </div>
           </div>
         ))}
       </div>
 
       <p style={{ color: 'var(--text-muted)', textAlign: 'center', maxWidth: '760px', margin: '0 auto' }}>
-        MerchantGo does not advertise managed backups or installer support.
+        {t.downloads.disclaimer}
       </p>
 
     </div>

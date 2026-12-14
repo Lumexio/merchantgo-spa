@@ -1,3 +1,4 @@
+import { I18nProvider } from './locales/index.jsx';
 import React from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar.jsx';
@@ -7,6 +8,14 @@ import Pricing from './pages/Pricing.jsx';
 import Downloads from './pages/Downloads.jsx';
 
 export default function App() {
+  return (
+    <I18nProvider>
+      <Site />
+    </I18nProvider>
+  );
+}
+
+function Site() {
   const location = useLocation();
 
   return (

@@ -1,82 +1,38 @@
 import React from 'react';
 import { CheckCircle2 } from 'lucide-react';
 import { trackKpi } from '../telemetry.js';
+import { useI18n } from '../locales/index.jsx';
+
+// Prices are the live Stripe prices; text comes from the locale files.
+const PLAN_SETTINGS = [
+  { price: '$0', color: '#38bdf8', href: 'https://app.merchantgo.store', event: 'cta_start_free' },
+  { price: '$12.99', team: '$59.99', color: '#00ff66', href: 'https://app.merchantgo.store/profile', event: 'cta_request_pro' },
+  { price: '$39.99', team: '$119.99', color: 'var(--primary-pos)', href: 'https://app.merchantgo.store/profile', event: 'cta_request_enterprise' },
+];
 
 export default function Pricing() {
-  const plans = [
-    {
-      name: 'Free Solo Starter',
-      price: '$0',
-      period: 'current access',
-      target: 'Weekend vendors, street stalls & single kiosks',
-      color: '#38bdf8',
-      features: [
-        '25 menu items, 1 staff identity, and 1 branch',
-        '100% Offline-first checkout (Express & Table)',
-        'Individual operator shift Z-reports',
-        'Cash and external card settlement recording',
-        'Menu management and basic analytics',
-        'Local device POS setup without cloud connection'
-      ],
-      cta: 'Start Free →',
-      href: 'https://app.merchantgo.store',
-      event: 'cta_start_free',
-      recommended: false
-    },
-    {
-      name: 'MerchantGo Pro',
-      price: '$12.99',
-      period: 'mo (Solo) | $59.99/mo Team',
-      target: 'Active food trucks, coffee trucks & boutique vendors',
-      color: '#00ff66',
-      features: [
-        '100 menu items, 3 staff identities, and 1 branch',
-        'Everything in Free',
-        'VPS-managed catalog sync across devices',
-        'Background sync queue for resilient offline transactions',
-        'Configured shared-station PIN access',
-        'Global Consolidated Sales views and Web Dashboard'
-      ],
-      cta: 'Upgrade in App',
-      href: 'https://app.merchantgo.store/profile',
-      event: 'cta_request_pro',
-      disabled: false,
-      recommended: false
-    },
-    {
-      name: 'MerchantGo Overlord',
-      price: '$39.99',
-      period: 'mo (Solo) | $119.99/mo Team',
-      target: 'Full-service table restaurants, cocktail bars & clubs',
-      color: 'var(--primary-pos)',
-      features: [
-        '250 menu items, 100 staff identities, and unlimited branches',
-        'Everything in Pro',
-        'Real-time Socket.io Kitchen Display System (KDS)',
-        'Automated daily Google Drive backups',
-        'Multi-tenant Location Switcher',
-        'Centralized Enterprise cashout and telemetry'
-      ],
-      cta: 'Upgrade in App',
-      href: 'https://app.merchantgo.store/profile',
-      event: 'cta_request_enterprise',
-      disabled: false,
-      recommended: false
-    }
-  ];
+  const { t } = useI18n();
+  const plans = PLAN_SETTINGS.map((settings, index) => ({
+    ...settings,
+    ...t.pricing.plans[index],
+    period: settings.team ? t.pricing.paidPeriod.replace('{team}', settings.team) : t.pricing.freePeriod,
+    cta: settings.team ? t.pricing.upgradeInApp : t.pricing.startFree,
+    disabled: false,
+    recommended: false,
+  }));
 
   return (
     <div style={{ padding: '80px 28px', maxWidth: '1280px', margin: '0 auto' }}>
       
       <div style={{ textAlign: 'center', marginBottom: '64px' }}>
         <span style={{ fontSize: '0.8rem', fontWeight: 800, color: '#00ff66', background: 'rgba(0, 255, 102, 0.15)', padding: '6px 16px', borderRadius: '999px', textTransform: 'uppercase', letterSpacing: '0.05em', display: 'inline-block', marginBottom: '16px', border: '1px solid rgba(0, 255, 102, 0.35)' }}>
-          ● Current and Planned Access Tiers
+          {t.pricing.badge}
         </span>
         <h1 style={{ fontSize: '3.6rem', marginBottom: '16px' }}>
-          MerchantGo Access. <span className="text-gradient-green">Enforced Limits</span>.
+          {t.pricing.titleStart} <span className="text-gradient-green">{t.pricing.titleHighlight}</span>.
         </h1>
         <p style={{ color: 'var(--text-muted)', fontSize: '1.2rem', maxWidth: '720px', margin: '0 auto' }}>
-          Start locally for free, connect your own Google Drive when you need cross-device catalog sync, and upgrade for MerchantGo-managed VPS storage, more staff, or more branches.
+          {t.pricing.intro}
         </p>
       </div>
 
@@ -99,7 +55,7 @@ export default function Pricing() {
           >
             {p.recommended && (
               <span style={{ position: 'absolute', top: '-14px', right: '36px', background: '#00ff66', color: '#000', padding: '4px 14px', borderRadius: '999px', fontSize: '0.75rem', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.04em', boxShadow: '0 4px 15px rgba(0, 255, 102, 0.5)' }}>
-                🔥 Most Popular for Food Trucks
+                🔥 {t.pricing.popular}
               </span>
             )}
 
@@ -116,7 +72,7 @@ export default function Pricing() {
               </p>
 
               <span style={{ fontSize: '0.82rem', color: 'var(--text-muted)', fontWeight: 800, textTransform: 'uppercase', display: 'block', marginBottom: '14px' }}>
-                Included Operational Features:
+                {t.pricing.included}
               </span>
               <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '12px', fontSize: '0.95rem', color: '#fff', marginBottom: '36px' }}>
                 {p.features.map((ft, fIndex) => (
@@ -140,7 +96,7 @@ export default function Pricing() {
               {p.cta}
             </a>
             <span style={{ color: 'var(--text-muted)', fontSize: '0.82rem', textAlign: 'center', marginTop: '12px' }}>
-              {p.price === '$0' ? 'Create an account in the hosted app; no card required.' : 'Log in to the app to upgrade your plan via Stripe.'}
+              {p.price === '$0' ? t.pricing.freeNote : t.pricing.paidNote}
             </span>
           </div>
         ))}

@@ -1,7 +1,7 @@
 import { I18nProvider } from './locales/index.jsx';
 import React from 'react';
 import { Routes, Route } from 'react-router-dom';
-import Taskbar from './components/Taskbar.jsx';
+import { TopBar, Footer } from './components/TopBar.jsx';
 import Home from './pages/Home.jsx';
 import Pricing from './pages/Pricing.jsx';
 import Downloads from './pages/Downloads.jsx';
@@ -10,6 +10,7 @@ import { Contact, LegalPage } from './pages/Legal.jsx';
 export default function App() {
   return (
     <I18nProvider>
+      <TopBar />
       <main>
         <Routes>
           <Route path="/" element={<Home />} />
@@ -20,7 +21,7 @@ export default function App() {
           <Route path="/contact" element={<Contact />} />
         </Routes>
       </main>
-      <Taskbar />
+      <Footer />
     </I18nProvider>
   );
 }

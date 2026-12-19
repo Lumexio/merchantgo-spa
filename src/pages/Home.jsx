@@ -18,8 +18,8 @@ export default function Home() {
           <h1 className="page-title">{h.title}</h1>
           <p className="page-intro">{h.body}</p>
           <div className="hero-actions">
-            <a href="https://app.merchantgo.store" className="btn95 btn-go" onClick={() => trackKpi('cta_start_free')}>{h.ctaFree}</a>
-            <Link to="/downloads" className="btn95" onClick={() => trackKpi('cta_downloads')}>{h.ctaDownload}</Link>
+            <a href="https://app.merchantgo.store" className="btn btn-primary" onClick={() => trackKpi('cta_start_free')}>{h.ctaFree}</a>
+            <Link to="/downloads" className="btn" onClick={() => trackKpi('cta_downloads')}>{h.ctaDownload}</Link>
           </div>
           <p className="page-note">{h.freeNote}</p>
         </div>

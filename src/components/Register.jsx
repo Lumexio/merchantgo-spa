@@ -34,7 +34,7 @@ export default function Register() {
     <div className="register">
       <div className="register-keys">
         {PRICES.map((price, i) => (
-          <button key={r.items[i]} type="button" className="btn95 register-key" aria-label={r.add.replace('{item}', r.items[i])} onClick={() => add(i)}>
+          <button key={r.items[i]} type="button" className="btn register-key" aria-label={r.add.replace('{item}', r.items[i])} onClick={() => add(i)}>
             <strong>{r.items[i]}</strong>
             <span>{money(price)}</span>
           </button>
@@ -56,7 +56,7 @@ export default function Register() {
           <div className="receipt-row receipt-total" aria-live="polite"><span>{r.total}</span><span>{money(total)}</span></div>
         </div>
         {paid && <span className="receipt-stamp" role="status">{r.paid}</span>}
-        <button type="button" className="btn95 btn-go" disabled={!cents} onClick={charge}>
+        <button type="button" className="btn btn-primary" disabled={!cents} onClick={charge}>
           {paid ? r.newSale : r.charge.replace('{total}', money(total))}
         </button>
       </div>

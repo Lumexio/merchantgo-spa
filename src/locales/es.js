@@ -4,11 +4,7 @@ import legal from './legal/es.js';
 export default {
   legal,
   "ui": {
-    "collapse": "Contraer ventana",
-    "expand": "Expandir ventana",
     "language": "Idioma",
-    "start": "Inicio",
-    "startMenu": "Menú Inicio",
     "madeBy": "Hecho por Comet Pocket Machinery",
     "coffee": "Invítale un café al desarrollador",
     "contact": "Contacto",

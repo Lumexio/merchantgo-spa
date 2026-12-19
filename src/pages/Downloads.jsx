@@ -70,7 +70,7 @@ export default function Downloads() {
                 <button
                   key={bin.label}
                   type="button"
-                  className={`btn95 ${id === 'web' ? 'btn-go' : ''}`.trim()}
+                  className={`btn ${id === 'web' ? 'btn-primary' : ''}`.trim()}
                   disabled={!bin.url}
                   onClick={() => {
                     trackKpi(bin.event);

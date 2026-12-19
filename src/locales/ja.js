@@ -4,11 +4,7 @@ import legal from './legal/ja.js';
 export default {
   legal,
   "ui": {
-    "collapse": "ウィンドウをたたむ",
-    "expand": "ウィンドウを開く",
     "language": "言語",
-    "start": "スタート",
-    "startMenu": "スタートメニュー",
     "madeBy": "Comet Pocket Machinery 制作",
     "coffee": "開発者にコーヒーをおごる",
     "contact": "お問い合わせ",

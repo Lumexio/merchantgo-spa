@@ -5,9 +5,9 @@ import Window from '../components/Window.jsx';
 
 // Plan names as the app shows them, and the live Stripe prices; the rest comes from the locale files.
 const PLANS = [
-  { id: 'free', name: 'Free Solo Starter', price: null, href: 'https://app.merchantgo.store', event: 'cta_start_free' },
-  { id: 'pro', name: 'MerchantGo Pro', price: '$12.99', team: '$59.99', href: 'https://app.merchantgo.store/profile', event: 'cta_request_pro' },
-  { id: 'overlord', name: 'MerchantGo Overlord', price: '$39.99', team: '$119.99', href: 'https://app.merchantgo.store/profile', event: 'cta_request_enterprise' },
+  { id: 'free', tone: 'var(--mint)', name: 'Free Solo Starter', price: null, href: 'https://app.merchantgo.store', event: 'cta_start_free' },
+  { id: 'pro', tone: 'var(--gold)', name: 'MerchantGo Pro', price: '$12.99', team: '$59.99', href: 'https://app.merchantgo.store/profile', event: 'cta_request_pro' },
+  { id: 'overlord', tone: 'var(--pink)', name: 'MerchantGo Overlord', price: '$39.99', team: '$119.99', href: 'https://app.merchantgo.store/profile', event: 'cta_request_enterprise' },
 ];
 
 export default function Pricing() {
@@ -23,7 +23,7 @@ export default function Pricing() {
 
       <div className="plans">
         {PLANS.map((plan, i) => (
-          <Window key={plan.id} id={`plan-${plan.id}`} title={plan.name}>
+          <Window key={plan.id} id={`plan-${plan.id}`} title={plan.name} tone={plan.tone}>
             <div>
               <p className="plan-price">{plan.price ? p.perMonth.replace('{price}', plan.price) : p.free}</p>
               {plan.team && <p className="plan-team">{p.team.replace('{price}', plan.team)}</p>}
@@ -32,7 +32,7 @@ export default function Pricing() {
             <ul className="plan-list">
               {p.plans[i].features.map(feature => <li key={feature}>{feature}</li>)}
             </ul>
-            <a href={plan.href} className={`btn95 ${plan.price ? '' : 'btn-go'}`.trim()} onClick={() => trackKpi(plan.event)}>
+            <a href={plan.href} className={`btn ${plan.price ? '' : 'btn-primary'}`.trim()} onClick={() => trackKpi(plan.event)}>
               {plan.price ? p.upgrade : p.startFree}
             </a>
             <p className="plan-note">{plan.price ? p.paidNote : p.freeNote}</p>

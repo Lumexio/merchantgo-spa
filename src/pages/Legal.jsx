@@ -34,7 +34,7 @@ export function Contact() {
       <Window id="contact" title={t.legal.contact.title} icon={<Mail size={16} strokeWidth={2.25} />} className="notepad">
         <h1 className="page-title">{t.legal.contact.title}</h1>
         <p>{t.legal.contact.body}</p>
-        <a href={`mailto:${SUPPORT_EMAIL}`} className="btn95 btn-go">{SUPPORT_EMAIL}</a>
+        <a href={`mailto:${SUPPORT_EMAIL}`} className="btn btn-primary">{SUPPORT_EMAIL}</a>
       </Window>
     </div>
   );

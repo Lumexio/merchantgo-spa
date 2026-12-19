@@ -4,11 +4,7 @@ import legal from './legal/ru.js';
 export default {
   legal,
   "ui": {
-    "collapse": "Свернуть окно",
-    "expand": "Развернуть окно",
     "language": "Язык",
-    "start": "Пуск",
-    "startMenu": "Меню «Пуск»",
     "madeBy": "Сделано Comet Pocket Machinery",
     "coffee": "Угостить разработчика кофе",
     "contact": "Контакты",

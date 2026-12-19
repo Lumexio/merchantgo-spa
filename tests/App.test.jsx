@@ -27,14 +27,17 @@ describe('MerchantGo Marketing SPA Suite', () => {
     }
   });
 
-  it('shows the legal pages with the support address and no unbuilt Overlord claims', () => {
+  it('shows the legal pages with the support address, and only plan claims the product keeps', () => {
     const render = route => renderToString(<MemoryRouter initialEntries={[route]}><App /></MemoryRouter>);
     expect(render('/privacy')).toContain('LFPDPPP');
     expect(render('/terms')).toContain('Terms of Service');
     expect(render('/contact')).toContain('support@merchantgo.store');
     const pricing = render('/pricing');
-    expect(pricing).not.toMatch(/Google Drive backups|switcher|25 branches/i);
+    expect(pricing).not.toMatch(/Google Drive backups/i);
     expect(pricing).toContain('Solo is just you');
+    // Overlord's location switcher shipped in coherence step 14; plan names match the app.
+    expect(pricing).toContain('location switcher');
+    for (const name of ['Free Solo Starter', 'MerchantGo Pro', 'MerchantGo Overlord']) expect(pricing).toContain(name);
   });
 
   it('trackKpi sends privacy-first event payload with product and sessionId', () => {

@@ -1,100 +1,144 @@
 import legal from './legal/es.js';
 
+// Site copy; plan names and prices live in the pages, the legal pages in ./legal.
 export default {
   legal,
-  nav: { tagline: 'Hostelería empresarial', taglineStrong: 'Food trucks individuales', features: 'Funciones y modos', pricing: 'Planes', downloads: 'Disponibilidad de apps', startFree: 'Empieza gratis', language: 'Idioma', menu: 'Menú' },
-  home: {
-    badge: 'Ecosistema MerchantGo',
-    heroStart: 'El punto de venta premium para la',
-    heroHighlight: 'hostelería moderna',
-    heroEnd: '.',
-    heroBody: 'Empieza con nuestro potente plan gratuito para operadores individuales. Mejora a nuestro ecosistema premium cuando crezcan tu equipo y tus mesas.',
-    ctaFree: 'Empieza gratis para siempre',
-    ctaPremium: 'Conoce Premium',
-    freeNote: 'El plan gratuito incluye las funciones básicas de caja para un operador. Sin tarjeta de crédito.',
-    gridTitle: 'Hecho para la hora pico.',
-    gridBody: 'Todo lo que necesitas para dominar las horas de mayor servicio, diseñado con foco total en la velocidad y la fiabilidad.',
-    features: [
-      { title: 'Resistente sin conexión', desc: 'Sigue tomando pedidos aunque se caiga internet; nuestra cola en segundo plano lo sincroniza todo al volver la conexión.' },
-      { title: 'Cortes de turno', desc: 'Reportes de cierre para gerentes y personal, con cortes Z automáticos y anulaciones y reembolsos registrados con su motivo.' },
-      { title: 'Pantalla de cocina en tiempo real', desc: 'Olvídate de las comandas en papel. Envía los pedidos al instante a la pantalla de cocina mediante WebSockets seguros.' },
-      { title: 'Panel web', desc: 'Consulta ventas, artículos más vendidos y cortes Z desde cualquier navegador, y exporta tu catálogo cuando quieras.' },
+  "ui": {
+    "collapse": "Contraer ventana",
+    "expand": "Expandir ventana",
+    "language": "Idioma",
+    "start": "Inicio",
+    "startMenu": "Menú Inicio",
+    "madeBy": "Hecho por Comet Pocket Machinery",
+    "coffee": "Invítale un café al desarrollador",
+    "contact": "Contacto",
+    "privacy": "Privacidad",
+    "terms": "Términos",
+    "rights": "© 2026 MerchantGo"
+  },
+  "nav": {
+    "home": "Inicio",
+    "pricing": "Precios",
+    "downloads": "Descargas",
+    "startFree": "Empieza gratis"
+  },
+  "home": {
+    "title": "La caja para cafeterías, food trucks, restaurantes y bares.",
+    "body": "Toma pedidos, mándalos a cocina, imprime tickets y cierra el día en la web, Windows, Linux o Android. Sigue vendiendo aunque se caiga el internet.",
+    "ctaFree": "Empieza gratis",
+    "ctaDownload": "Descarga las apps",
+    "freeNote": "Gratis para una persona en un mostrador. Sin tarjeta.",
+    "featuresTitle": "Qué hace",
+    "features": [
+      {
+        "title": "Pedidos y mesas",
+        "desc": "Cobra en mostrador o lleva una cuenta por mesa, agrega rondas y pásala a otro mesero."
+      },
+      {
+        "title": "Pantalla de cocina",
+        "desc": "Los pedidos llegan a la pantalla de cocina en cuanto se envían, y el cocinero marca Listo."
+      },
+      {
+        "title": "Tickets e impuestos",
+        "desc": "Imprime o guarda un ticket con el nombre de tu negocio, impuestos y moneda."
+      },
+      {
+        "title": "Efectivo, tarjeta, propinas y divisiones",
+        "desc": "Registra efectivo o tarjeta, agrega propina o divide una cuenta entre varias personas."
+      },
+      {
+        "title": "Cierre del día",
+        "desc": "El corte Z suma efectivo y tarjeta del turno; anulaciones y reembolsos guardan su motivo."
+      },
+      {
+        "title": "Funciona sin internet",
+        "desc": "Escritorio y Android siguen vendiendo sin conexión y se ponen al día cuando vuelve."
+      }
+    ]
+  },
+  "register": {
+    "title": "Caja",
+    "sticker": "pruébala",
+    "items": [
+      "Latte",
+      "Taco",
+      "Agua mineral",
+      "Churro"
     ],
-    finalTitle: '¿Listo para mejorar tu servicio?',
-    finalBody: 'Únete hoy al ecosistema. Registra tu espacio de trabajo en segundos y transforma tu punto de venta.',
-    finalCta: 'Empieza gratis →',
+    "ticket": "Ticket",
+    "empty": "Toca un producto para cobrarlo.",
+    "subtotal": "Subtotal",
+    "tax": "Impuesto {rate}%",
+    "total": "Total",
+    "charge": "Cobrar {total}",
+    "paid": "Pagado",
+    "newSale": "Nueva venta",
+    "add": "Agregar {item}",
+    "demo": "Una demo: no se guarda nada."
   },
-  pricing: {
-    soloTeam: 'Individual eres solo tú, sin cuentas de personal. Equipo agrega personal que entra con su propio PIN y rol, hasta el límite de personal del plan.',
-    badge: '● Planes actuales',
-    titleStart: 'Acceso a MerchantGo.',
-    titleHighlight: 'Límites claros',
-    intro: 'Empieza gratis en tu propio dispositivo, conecta tu Google Drive para sincronizar el catálogo entre dispositivos y mejora tu plan para tener almacenamiento en la nube y personal con su propio PIN.',
-    freePeriod: 'acceso actual',
-    paidPeriod: 'mes (Individual) | {team}/mes Equipo',
-    included: 'Funciones incluidas:',
-    popular: 'El favorito de los food trucks',
-    upgradeInApp: 'Mejorar en la app',
-    startFree: 'Empieza gratis →',
-    freeNote: 'Crea una cuenta en la app web; no se requiere tarjeta.',
-    paidNote: 'Inicia sesión en la app para mejorar tu plan con Stripe.',
-    plans: [
+  "pricing": {
+    "title": "Precios",
+    "intro": "Empieza gratis y mejora tu plan desde la app cuando necesites personal, más productos o más sucursales.",
+    "soloTeam": "Solo es solo tú, sin cuentas de personal. Equipo agrega personal que entra con su propio PIN y rol, hasta el límite del plan.",
+    "perMonth": "{price} al mes",
+    "team": "Equipo: {price} al mes",
+    "free": "Gratis",
+    "startFree": "Empieza gratis",
+    "upgrade": "Mejora en la app",
+    "freeNote": "Crea una cuenta en la app web. Sin tarjeta.",
+    "paidNote": "Entra a la app web y mejora tu plan desde Perfil.",
+    "plans": [
       {
-        name: 'Free Solo Starter',
-        target: 'Vendedores de fin de semana, puestos callejeros y quioscos',
-        features: ['25 artículos de menú, solo tú', 'Cobro sin conexión (Express y mesas)', 'Cortes Z de turno por operador', 'Registro de cobros en efectivo y con terminal externa', 'Gestión del menú y analíticas básicas', 'Caja en el dispositivo sin conexión a la nube'],
+        "target": "Una persona en un mostrador: un carrito de café, un puesto, un kiosco.",
+        "features": [
+          "25 productos, una sucursal",
+          "Caja en web, Windows, Linux y Android",
+          "Tickets con tus impuestos y moneda",
+          "Tus propios cortes Z y reportes de ventas",
+          "Menú guardado en tus dispositivos y sincronizado con tu Google Drive"
+        ]
       },
       {
-        name: 'MerchantGo Pro',
-        target: 'Food trucks activos, carritos de café y comercios boutique',
-        features: ['100 artículos de menú y 3 miembros del personal', 'Todo lo incluido en Free', 'Catálogo sincronizado entre tus dispositivos', 'Cola de sincronización en segundo plano para ventas sin conexión', 'Equipo: el personal entra con un código de estación y su propio PIN', 'Panel web con reportes de ventas y menú'],
+        "target": "Un food truck o cafetería con poco personal.",
+        "features": [
+          "100 productos, hasta 3 personas con Equipo",
+          "Menú en la nube en todos tus dispositivos",
+          "Complementos como tamaño y extras",
+          "Propinas, descuentos y pagos divididos",
+          "Mesas y cuentas abiertas"
+        ]
       },
       {
-        name: 'MerchantGo Overlord',
-        target: 'Restaurantes con servicio a mesa, coctelerías y clubes',
-        features: ['250 artículos de menú y 100 miembros del personal', 'Todo lo incluido en Pro', 'Pantalla de cocina (KDS) en tiempo real', 'Respaldos nocturnos del servidor', 'Corte general del turno con todo el personal'],
-      },
-    ],
+        "target": "Restaurantes de servicio completo, bares y dueños con varios locales.",
+        "features": [
+          "250 productos, hasta 100 personas con Equipo",
+          "Hasta 25 sucursales, con selector de sucursal y reportes combinados",
+          "Pantalla de cocina",
+          "Corte de toda la sucursal",
+          "Respaldos nocturnos en el servidor"
+        ]
+      }
+    ]
   },
-  downloads: {
-    badge: '● Disponibilidad de apps',
-    title: 'Elige una app de MerchantGo disponible',
-    intro: 'La aplicación web ya está disponible. Las descargas nativas aparecen automáticamente cuando se publican versiones verificadas en los repositorios de cada app.',
-    comingSoon: 'Próximamente',
-    checking: 'Comprobando…',
-    noRelease: 'Sin versión pública',
-    checkingGithub: 'Consultando GitHub…',
-    buildTag: 'Versión',
-    availableApps: 'Apps disponibles:',
-    disclaimer: 'El instalador de Windows aún no está firmado, así que Windows puede mostrar un aviso de SmartScreen: elige “Más información” y luego “Ejecutar de todas formas”.',
-    desktopTitle: '🖥️ Caja de escritorio',
-    desktopRole: 'Cajeros principales, auditoría de turnos y corte general',
-    desktopDesc: 'Caja de escritorio rápida y fiable para registradoras y administración. Genera recibos digitales, tickets de corte Z y sigue las ventas diarias del turno.',
-    windows: 'Instalador para Windows',
-    linux: 'Linux Debian',
-    mobileTitle: '📱 Tableta táctil para meseros y express',
-    mobileRole: 'Meseros, bartenders y dueños de food trucks',
-    mobileDesc: 'App de caja optimizada para pantallas táctiles, pensada para el servicio rápido en sala y los pedidos express. Incluye pantalla de bloqueo con PIN de 4 dígitos que se bloquea tras enviar cada pedido.',
-    android: 'APK para Android',
-    webTitle: '🌐 Panel web de administración y analíticas',
-    webRole: 'Gerentes y estadísticas para dueños fuera de horario',
-    webDesc: 'Sin instalación. Accede a tu menú, tu personal y tus analíticas desde cualquier navegador moderno.',
-    webVersion: 'Siempre actualizada',
-    webLabel: 'Panel web',
-    webSize: 'Disponible en el navegador',
-  },
-  footer: {
-    legal: 'Legal',
-    about: 'Una suite de punto de venta y cortes de turno para equipos de hostelería y dueños de food trucks.',
-    api: 'Inicio de sesión seguro',
-    ecosystem: 'Ecosistema',
-    stockmachine: '📦 StockMachine Inventario',
-    hub: '🚀 Comet Pocket Machinery',
-    quiromedic: '🏥 QuiroMedic Expedientes clínicos',
-    availability: 'Disponibilidad actual',
-    availabilityItems: ['App web en cualquier navegador', 'Apps para Windows, Linux y Android', 'Funciona sin conexión y se sincroniza al volver', 'Registro de pagos en efectivo y con tarjeta'],
-    rights: '© 2026 MerchantGo POS Suite • Reglas de PIN de estación compartida y corte de caja aplicadas.',
-    scope: 'Tus datos se mantienen separados de los de cualquier otro negocio',
-    coffee: 'Invita un café al desarrollador',
-  },
+  "downloads": {
+    "title": "Descargas",
+    "intro": "Usa MerchantGo en el navegador o instálalo en la caja y en teléfonos y tabletas.",
+    "checking": "Revisando…",
+    "comingSoon": "Muy pronto",
+    "noRelease": "Aún sin versión",
+    "release": "Versión {tag}",
+    "desktopTitle": "Caja de escritorio",
+    "desktopDesc": "Para la computadora del cajero: caja, cuentas abiertas, tickets y el corte Z del día.",
+    "windows": "Instalador para Windows",
+    "linux": "Linux (.deb)",
+    "mobileTitle": "Android",
+    "mobileDesc": "Para teléfonos y tabletas en el salón o en la ventanilla del food truck, con bloqueo por PIN entre empleados.",
+    "android": "App para Android (.apk)",
+    "webTitle": "App web",
+    "webDesc": "Sin instalar: menú, personal, mesas, reportes y ajustes en cualquier navegador.",
+    "webLabel": "Abrir la app web",
+    "webNote": "Siempre actualizada",
+    "warningTitle": "Windows puede advertirte",
+    "disclaimer": "El instalador de Windows aún no está firmado, así que Windows puede mostrar un aviso de SmartScreen: elige “Más información” y luego “Ejecutar de todas formas”."
+  }
 };

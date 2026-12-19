@@ -1,100 +1,144 @@
 import legal from './legal/en.js';
 
+// Site copy; plan names and prices live in the pages, the legal pages in ./legal.
 export default {
   legal,
-  nav: { tagline: 'Enterprise Hospitality', taglineStrong: 'Solo Food Trucks', features: 'Features & Modes', pricing: 'Access Tiers', downloads: 'Client Availability', startFree: 'Start Free', language: 'Language', menu: 'Menu' },
-  home: {
-    badge: 'MerchantGo Ecosystem',
-    heroStart: 'The premium point of sale for',
-    heroHighlight: 'modern hospitality',
-    heroEnd: '.',
-    heroBody: 'Start with our powerful free tier for solo operators. Upgrade to our premium ecosystem when your team and tables grow.',
-    ctaFree: 'Start Free Forever',
-    ctaPremium: 'Explore Premium',
-    freeNote: 'Free includes core POS workflows for one operator. No credit card required.',
-    gridTitle: 'Built for the rush.',
-    gridBody: 'Everything you need to dominate peak service hours, designed with a laser focus on speed and reliability.',
-    features: [
-      { title: 'Offline-First Resilience', desc: 'Keep taking orders when the internet drops; our background queue syncs everything when it returns.' },
-      { title: 'Shift Reconciliations', desc: 'Cashout reports for managers and staff, with automatic Z-reports, voids and refunds kept with a reason.' },
-      { title: 'Real-Time KDS', desc: 'Ditch the paper tickets. Relay orders instantly to the kitchen display over secure WebSockets.' },
-      { title: 'Web Dashboard', desc: 'See sales, best-selling items and Z-reports from any browser, and export your catalog whenever you want.' },
+  "ui": {
+    "collapse": "Collapse window",
+    "expand": "Expand window",
+    "language": "Language",
+    "start": "Start",
+    "startMenu": "Start menu",
+    "madeBy": "Made by Comet Pocket Machinery",
+    "coffee": "Buy the dev a coffee",
+    "contact": "Contact",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "rights": "© 2026 MerchantGo"
+  },
+  "nav": {
+    "home": "Home",
+    "pricing": "Pricing",
+    "downloads": "Downloads",
+    "startFree": "Start free"
+  },
+  "home": {
+    "title": "The register for coffee shops, food trucks, restaurants and bars.",
+    "body": "Take orders, send them to the kitchen, print receipts and close the day on the web, Windows, Linux or Android. It keeps selling when the internet drops.",
+    "ctaFree": "Start free",
+    "ctaDownload": "Get the apps",
+    "freeNote": "Free for one person at one counter. No card needed.",
+    "featuresTitle": "What it does",
+    "features": [
+      {
+        "title": "Orders and tables",
+        "desc": "Ring up counter sales or keep a tab per table, add rounds, and pass it to another server."
+      },
+      {
+        "title": "Kitchen display",
+        "desc": "Orders reach a kitchen screen the moment they are sent, and the cook taps Done."
+      },
+      {
+        "title": "Receipts and tax",
+        "desc": "Print or save a receipt with your business name, tax and currency."
+      },
+      {
+        "title": "Cash, card, tips and splits",
+        "desc": "Record cash or card, add a tip, or split one bill between people."
+      },
+      {
+        "title": "End of day",
+        "desc": "Z-reports total cash and card for the shift; voids and refunds keep their reason."
+      },
+      {
+        "title": "Works offline",
+        "desc": "Desktop and Android keep selling without internet and catch up when it returns."
+      }
+    ]
+  },
+  "register": {
+    "title": "Register",
+    "sticker": "try me",
+    "items": [
+      "Latte",
+      "Taco",
+      "Mineral water",
+      "Churro"
     ],
-    finalTitle: 'Ready to elevate your service?',
-    finalBody: 'Join the ecosystem today. Register your workspace in seconds and transform your point of sale experience.',
-    finalCta: 'Get Started Free →',
+    "ticket": "Ticket",
+    "empty": "Tap an item to ring it up.",
+    "subtotal": "Subtotal",
+    "tax": "Tax {rate}%",
+    "total": "Total",
+    "charge": "Charge {total}",
+    "paid": "Paid",
+    "newSale": "New sale",
+    "add": "Add {item}",
+    "demo": "A demo: nothing is saved."
   },
-  pricing: {
-    soloTeam: 'Solo is just you, with no staff accounts. Team adds staff who sign in with their own PIN and role, up to the plan’s staff limit.',
-    badge: '● Current Access Tiers',
-    titleStart: 'MerchantGo Access.',
-    titleHighlight: 'Enforced Limits',
-    intro: 'Start for free on your own device, connect your own Google Drive to sync the catalog between devices, and upgrade for managed cloud storage and staff with their own PIN.',
-    freePeriod: 'current access',
-    paidPeriod: 'mo (Solo) | {team}/mo Team',
-    included: 'Included Operational Features:',
-    popular: 'Most Popular for Food Trucks',
-    upgradeInApp: 'Upgrade in App',
-    startFree: 'Start Free →',
-    freeNote: 'Create an account in the hosted app; no card required.',
-    paidNote: 'Log in to the app to upgrade your plan via Stripe.',
-    plans: [
+  "pricing": {
+    "title": "Pricing",
+    "intro": "Start free and upgrade from the app when you need staff, more menu items or more locations.",
+    "soloTeam": "Solo is just you, with no staff accounts. Team adds staff who sign in with their own PIN and role, up to the plan’s staff limit.",
+    "perMonth": "{price} a month",
+    "team": "Team: {price} a month",
+    "free": "Free",
+    "startFree": "Start free",
+    "upgrade": "Upgrade in the app",
+    "freeNote": "Create an account in the web app. No card needed.",
+    "paidNote": "Sign in to the web app and upgrade from Profile.",
+    "plans": [
       {
-        name: 'Free Solo Starter',
-        target: 'Weekend vendors, street stalls & single kiosks',
-        features: ['25 menu items, just you', 'Offline-first checkout (Express & Table)', 'Individual operator shift Z-reports', 'Cash and external card settlement recording', 'Menu management and basic analytics', 'Local device POS setup without cloud connection'],
+        "target": "One person at one counter: a coffee cart, a stall, a kiosk.",
+        "features": [
+          "25 menu items, one location",
+          "Register on web, Windows, Linux and Android",
+          "Receipts with your tax and currency",
+          "Your own Z-reports and sales reports",
+          "Menu kept on your devices, synced through your Google Drive"
+        ]
       },
       {
-        name: 'MerchantGo Pro',
-        target: 'Active food trucks, coffee trucks & boutique vendors',
-        features: ['100 menu items and 3 staff', 'Everything in Free', 'Catalog synced across your devices', 'Background sync queue for resilient offline transactions', 'Team: staff sign in with a station code and their own PIN', 'Web dashboard with sales and menu reports'],
+        "target": "A food truck or café with a few staff.",
+        "features": [
+          "100 menu items, up to 3 staff with Team",
+          "Menu in the cloud on every device",
+          "Add-ons such as size and extras",
+          "Tips, discounts and split payments",
+          "Tables and open tabs"
+        ]
       },
       {
-        name: 'MerchantGo Overlord',
-        target: 'Full-service table restaurants, cocktail bars & clubs',
-        features: ['250 menu items and 100 staff', 'Everything in Pro', 'Real-time Kitchen Display System (KDS)', 'Nightly server backups', 'General shift cashout across all staff'],
-      },
-    ],
+        "target": "Full-service restaurants, bars and owners with several places.",
+        "features": [
+          "250 menu items, up to 100 staff with Team",
+          "Up to 25 locations, with a location switcher and combined reports",
+          "Kitchen display",
+          "Whole-location cashout",
+          "Nightly server backups"
+        ]
+      }
+    ]
   },
-  downloads: {
-    badge: '● Client Availability',
-    title: 'Choose an Available MerchantGo Client',
-    intro: 'The web application is hosted today. Native downloads appear automatically when verified assets are published through the client repositories.',
-    comingSoon: 'Coming soon',
-    checking: 'Checking…',
-    noRelease: 'No public release',
-    checkingGithub: 'Checking GitHub…',
-    buildTag: 'Build Tag',
-    availableApps: 'Available Client Apps:',
-    disclaimer: 'The Windows installer is not code-signed yet, so Windows may show a SmartScreen warning: choose “More info”, then “Run anyway”.',
-    desktopTitle: '🖥️ Desktop POS Console',
-    desktopRole: 'Lead Cashiers, Digital Shift Audits & El Corte General',
-    desktopDesc: 'Fast, reliable desktop console built for cashier registers and back-office management. Generate digital receipts, Z-Report shift audit tickets, and track daily shift sales.',
-    windows: 'Windows installer',
-    linux: 'Linux Debian',
-    mobileTitle: '📱 Waitstaff & Express Touch Tablet',
-    mobileRole: 'Floor Servers, Bartenders & Lone Food Truck Owners',
-    mobileDesc: 'Touch-optimized register app designed for high-speed dining room service and express mobile orders. Features a 4-digit PIN lock screen with auto-locking security after order commit.',
-    android: 'Android APK',
-    webTitle: '🌐 Web Admin Dashboard & Home Analytics',
-    webRole: 'Venue Managers & After-Hours Owner Stats',
-    webDesc: 'No installation required. Access your menu, staff, and after-hours analytics directly through any modern web browser.',
-    webVersion: 'Always up to date',
-    webLabel: 'Hosted web dashboard',
-    webSize: 'Available in browser',
-  },
-  footer: {
-    legal: 'Legal',
-    about: 'A POS and shift cashout suite for hospitality teams and solo food truck operators.',
-    api: 'Secure sign-in',
-    ecosystem: 'Ecosystem Synergy',
-    stockmachine: '📦 StockMachine Inventory',
-    hub: '🚀 Comet Pocket Machinery Brand Hub',
-    quiromedic: '🏥 QuiroMedic Clinical Records',
-    availability: 'Current Availability',
-    availabilityItems: ['Web app in any browser', 'Windows, Linux and Android apps', 'Works offline and syncs when back online', 'Cash and card payments recorded'],
-    rights: '© 2026 MerchantGo POS Suite • Shared-station PIN and Corte de Caja rules enforced.',
-    scope: 'Your data is kept separate from every other business',
-    coffee: 'Buy the dev a coffee',
-  },
+  "downloads": {
+    "title": "Downloads",
+    "intro": "Use MerchantGo in the browser, or install it on the register and on phones and tablets.",
+    "checking": "Checking…",
+    "comingSoon": "Coming soon",
+    "noRelease": "No release yet",
+    "release": "Release {tag}",
+    "desktopTitle": "Desktop register",
+    "desktopDesc": "For the cashier’s computer: register, open tabs, receipts and the end-of-day Z-report.",
+    "windows": "Windows installer",
+    "linux": "Linux (.deb)",
+    "mobileTitle": "Android",
+    "mobileDesc": "For phones and tablets on the floor or at a food truck window, with a PIN lock between staff.",
+    "android": "Android app (.apk)",
+    "webTitle": "Web app",
+    "webDesc": "No install: menu, staff, tables, reports and settings in any browser.",
+    "webLabel": "Open the web app",
+    "webNote": "Always up to date",
+    "warningTitle": "Windows may warn you",
+    "disclaimer": "The Windows installer is not code-signed yet, so Windows may show a SmartScreen warning: choose “More info”, then “Run anyway”."
+  }
 };

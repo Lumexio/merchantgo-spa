@@ -1,9 +1,9 @@
 export default {
-  updated: 'Dernière mise à jour : 14 décembre 2026',
+  updated: 'Dernière mise à jour : 19 décembre 2026',
   privacy: {
     title: 'Politique de confidentialité',
     sections: [
-      { h: 'Responsable', p: 'MerchantGo est exploité par une personne physique au Mexique, responsable de vos données personnelles au sens de la loi fédérale mexicaine sur la protection des données personnelles détenues par des particuliers (LFPDPPP). Contact : {email}.' },
+      { h: 'Responsable', p: 'MerchantGo est le nom commercial d’une personne physique établie à Ciudad Juárez, Chihuahua (Mexique), responsable de vos données personnelles au sens de la loi fédérale mexicaine sur la protection des données personnelles détenues par des particuliers (LFPDPPP). Contact : {email}.' },
       { h: 'Données collectées', p: 'Pour les comptes propriétaires : nom, e-mail, mot de passe haché et plan. Pour votre commerce : menu, noms et rôles du personnel, commandes, paiements enregistrés et rapports Z. Les PIN du personnel ne sont stockés que sous forme de hachage irréversible. Ce site enregistre des visites anonymes avec un identifiant aléatoire quotidien ; ni nom, ni e-mail, ni adresse IP, ni cookies publicitaires.' },
       { h: 'Utilisation', p: 'Pour faire fonctionner la caisse à laquelle vous avez souscrit : connexion, synchronisation entre appareils, rapports, facturation et e-mails de réinitialisation du mot de passe. Nous ne vendons pas vos données et ne les utilisons pas pour la publicité.' },
       { h: 'Nos prestataires', p: 'Nos serveurs (DigitalOcean) stockent vos données. Stripe traite les paiements ; nous ne voyons jamais votre numéro de carte complet. Resend envoie les e-mails du compte. Si vous connectez Google Drive avec le plan Free, votre catalogue est stocké dans votre propre Drive.' },

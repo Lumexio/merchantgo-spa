@@ -1,9 +1,9 @@
 export default {
-  updated: 'Última actualización: 14 de diciembre de 2026',
+  updated: 'Última actualización: 19 de diciembre de 2026',
   privacy: {
     title: 'Aviso de privacidad',
     sections: [
-      { h: 'Responsable', p: 'MerchantGo es operado por una persona física en México, responsable de tus datos personales conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP). Contacto: {email}.' },
+      { h: 'Responsable', p: 'MerchantGo es el nombre comercial de una persona física con domicilio en Ciudad Juárez, Chihuahua, México, responsable de tus datos personales conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP). Contacto: {email}.' },
       { h: 'Qué datos recabamos', p: 'De las cuentas de dueño: nombre, correo, contraseña cifrada (hash) y plan. De tu negocio: menú, nombres y roles del personal, pedidos, pagos registrados y cortes Z. Los PIN del personal se guardan solo como hash irreversible. Este sitio registra visitas anónimas con un identificador aleatorio diario; sin nombre, correo, dirección IP ni cookies publicitarias.' },
       { h: 'Para qué los usamos', p: 'Para operar el punto de venta que contrataste: inicio de sesión, sincronización entre dispositivos, reportes, cobro y correos para restablecer la contraseña. No vendemos tus datos ni los usamos para publicidad.' },
       { h: 'Quién nos ayuda', p: 'Nuestros servidores (DigitalOcean) almacenan tus datos. Stripe procesa los pagos; nunca vemos el número completo de tu tarjeta. Resend envía los correos de la cuenta. Si conectas Google Drive en el plan Free, tu catálogo se guarda en tu propio Drive.' },

@@ -1,10 +1,10 @@
 // Plain-language legal pages. {email} is replaced with the support address.
 export default {
-  updated: 'Last updated: December 14, 2026',
+  updated: 'Last updated: December 19, 2026',
   privacy: {
     title: 'Privacy Policy',
     sections: [
-      { h: 'Who is responsible', p: 'MerchantGo is operated by an individual (persona física) in Mexico, who is responsible for your personal data under Mexico’s Federal Law on the Protection of Personal Data Held by Private Parties (LFPDPPP). Contact: {email}.' },
+      { h: 'Who is responsible', p: 'MerchantGo is the trade name of an individual (persona física) based in Ciudad Juárez, Chihuahua, Mexico, who is responsible for your personal data under Mexico’s Federal Law on the Protection of Personal Data Held by Private Parties (LFPDPPP). Contact: {email}.' },
       { h: 'What we collect', p: 'For owner accounts: name, email, a hashed password and your plan. For your business: menu, staff names and roles, orders, payments recorded and Z-reports. Staff PINs are stored only as one-way hashes. This website records anonymous visit events with a random daily ID; no name, email, IP address or advertising cookies.' },
       { h: 'Why we use it', p: 'To run the point of sale you signed up for: sign-in, syncing your data between devices, reports, billing and password reset emails. We do not sell your data or use it for advertising.' },
       { h: 'Who helps us', p: 'Our servers (DigitalOcean) store your data. Stripe handles payments; we never see your full card number. Resend sends account emails. If you connect Google Drive on the Free plan, your catalog is stored in your own Drive.' },

@@ -40,7 +40,7 @@ export default {
       },
       {
         "title": "Cash, card, tips and splits",
-        "desc": "Record cash or card, add a tip, or split one bill between people."
+        "desc": "Record cash or card, or charge the card on your Mercado Pago Point terminal. Add a tip or split one bill between people."
       },
       {
         "title": "End of day",

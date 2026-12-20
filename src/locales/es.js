@@ -40,7 +40,7 @@ export default {
       },
       {
         "title": "Efectivo, tarjeta, propinas y divisiones",
-        "desc": "Registra efectivo o tarjeta, agrega propina o divide una cuenta entre varias personas."
+        "desc": "Registra efectivo o tarjeta, o cobra la tarjeta en tu terminal Mercado Pago Point. Agrega propina o divide una cuenta entre varias personas."
       },
       {
         "title": "Cierre del día",

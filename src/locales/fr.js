@@ -40,7 +40,7 @@ export default {
       },
       {
         "title": "Espèces, carte, pourboires et partages",
-        "desc": "Enregistrez espèces ou carte, ajoutez un pourboire ou partagez une addition entre plusieurs personnes."
+        "desc": "Enregistrez espèces ou carte, ou encaissez la carte sur votre terminal Mercado Pago Point. Ajoutez un pourboire ou partagez une addition entre plusieurs personnes."
       },
       {
         "title": "Fin de journée",

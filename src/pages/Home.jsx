@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ReceiptText, Store, ChefHat, Printer, Coins, CalendarCheck, WifiOff } from 'lucide-react';
 import { trackKpi } from '../telemetry.js';
-import { useI18n } from '../locales/index.jsx';
+import { useI18n, usePageTitle } from '../locales/index.jsx';
 import Window from '../components/Window.jsx';
 import Register from '../components/Register.jsx';
 
@@ -11,6 +11,7 @@ const FEATURE_ICONS = [Store, ChefHat, Printer, Coins, CalendarCheck, WifiOff];
 export default function Home() {
   const { t } = useI18n();
   const h = t.home;
+  usePageTitle(null);
   return (
     <div className="page">
       <section className="hero">

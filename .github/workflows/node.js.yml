@@ -41,6 +41,8 @@ jobs:
         run: |
           npm run build
           cp dist/index.html dist/404.html
+          # Pages serves /pricing from pricing.html with a 200; the 404.html fallback alone made search engines skip every page but home.
+          for route in pricing downloads privacy terms contact; do cp dist/index.html "dist/$route.html"; done
           if [ -f CNAME ]; then cp CNAME dist/CNAME; echo "✔ Root CNAME copied to dist/"; fi
       - name: Setup Pages
         uses: actions/configure-pages@v4

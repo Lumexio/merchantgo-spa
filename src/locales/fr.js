@@ -110,8 +110,7 @@ export default {
           "250 articles, jusqu’à 100 personnes avec Équipe",
           "Jusqu’à 25 établissements, avec sélecteur d’établissement et rapports combinés",
           "Écran cuisine",
-          "Clôture de tout l’établissement",
-          "Sauvegardes nocturnes sur le serveur"
+          "Clôture de tout l’établissement"
         ]
       }
     ]
@@ -121,7 +120,7 @@ export default {
     "intro": "Utilisez MerchantGo dans le navigateur, ou installez-le sur la caisse et sur les téléphones et tablettes.",
     "checking": "Vérification…",
     "comingSoon": "Bientôt",
-    "noRelease": "Pas encore de version",
+    "onGithub": "Télécharger sur GitHub",
     "release": "Version {tag}",
     "desktopTitle": "Caisse de bureau",
     "desktopDesc": "Pour l’ordinateur du caissier : caisse, additions ouvertes, tickets et rapport Z de fin de journée.",
@@ -136,5 +135,10 @@ export default {
     "webNote": "Toujours à jour",
     "warningTitle": "Windows peut vous avertir",
     "disclaimer": "L’installateur Windows n’est pas encore signé, Windows peut donc afficher un avertissement SmartScreen : choisissez « Informations complémentaires », puis « Exécuter quand même »."
+  },
+  "notFound": {
+    "title": "Page introuvable",
+    "body": "Cette adresse ne correspond à aucune page du site.",
+    "home": "Aller à l’accueil"
   }
 };

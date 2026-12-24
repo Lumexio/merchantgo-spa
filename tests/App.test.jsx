@@ -40,6 +40,17 @@ describe('MerchantGo Marketing SPA Suite', () => {
     for (const name of ['Free Solo Starter', 'MerchantGo Pro', 'MerchantGo Overlord']) expect(pricing).toContain(name);
   });
 
+  it('names the price currency, sells no backups, and answers unknown addresses with a not-found page', () => {
+    const render = route => renderToString(<MemoryRouter initialEntries={[route]}><App /></MemoryRouter>);
+    localStorage.setItem('merchantgo.lang', 'es');
+    expect(render('/pricing')).toMatch(/12,99\sUS\$/);
+    localStorage.setItem('merchantgo.lang', 'en');
+    const pricing = render('/pricing');
+    expect(pricing).toContain('$119.99');
+    expect(pricing).not.toMatch(/backups/i);
+    expect(render('/no-such-page')).toContain('Page not found');
+  });
+
   it('trackKpi sends privacy-first event payload with product and sessionId', () => {
     const fetchMock = vi.fn().mockResolvedValue({ ok: true });
     global.fetch = fetchMock;

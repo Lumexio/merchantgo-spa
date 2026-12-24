@@ -110,8 +110,7 @@ export default {
           "250 productos, hasta 100 personas con Equipo",
           "Hasta 25 sucursales, con selector de sucursal y reportes combinados",
           "Pantalla de cocina",
-          "Corte de toda la sucursal",
-          "Respaldos nocturnos en el servidor"
+          "Corte de toda la sucursal"
         ]
       }
     ]
@@ -121,7 +120,7 @@ export default {
     "intro": "Usa MerchantGo en el navegador o instálalo en la caja y en teléfonos y tabletas.",
     "checking": "Revisando…",
     "comingSoon": "Muy pronto",
-    "noRelease": "Aún sin versión",
+    "onGithub": "Descárgala en GitHub",
     "release": "Versión {tag}",
     "desktopTitle": "Caja de escritorio",
     "desktopDesc": "Para la computadora del cajero: caja, cuentas abiertas, tickets y el corte Z del día.",
@@ -136,5 +135,10 @@ export default {
     "webNote": "Siempre actualizada",
     "warningTitle": "Windows puede advertirte",
     "disclaimer": "El instalador de Windows aún no está firmado, así que Windows puede mostrar un aviso de SmartScreen: elige “Más información” y luego “Ejecutar de todas formas”."
+  },
+  "notFound": {
+    "title": "Página no encontrada",
+    "body": "Esta dirección no corresponde a ninguna página del sitio.",
+    "home": "Ir a la página de inicio"
   }
 };

@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Monitor, Smartphone, Globe } from 'lucide-react';
 import { trackKpi } from '../telemetry.js';
-import { useI18n } from '../locales/index.jsx';
+import { useI18n, usePageTitle } from '../locales/index.jsx';
 import Window from '../components/Window.jsx';
 
 const RELEASE_REPOSITORIES = {
@@ -12,6 +12,7 @@ const RELEASE_REPOSITORIES = {
 export default function Downloads() {
   const { t } = useI18n();
   const d = t.downloads;
+  usePageTitle(d.title);
   const [releases, setReleases] = useState({});
   const [releasesChecked, setReleasesChecked] = useState(false);
 
@@ -31,25 +32,28 @@ export default function Downloads() {
     });
   }, []);
 
-  const releaseBinary = (release, label, extensions, event) => {
+  const releaseBinary = (client, label, extensions, event) => {
+    const release = releases[client];
     // Releases also carry the bare app .exe and Squirrel stubs; the download is the Setup installer.
     const asset = release?.assets
       ?.filter((candidate) => extensions.some((extension) => candidate.name.toLowerCase().endsWith(extension)))
       .sort((left, right) => Number(/setup/i.test(right.name)) - Number(/setup/i.test(left.name)))[0];
+    // GitHub allows 60 anonymous API calls an hour per address, so a failed check sends people to the releases page.
+    const releasesPage = releasesChecked && !release ? `https://github.com/Lumexio/${RELEASE_REPOSITORIES[client]}/releases/latest` : undefined;
     return {
       label,
-      size: asset ? `${(asset.size / 1024 / 1024).toFixed(1)} MB` : releasesChecked ? d.comingSoon : d.checking,
-      url: asset?.browser_download_url,
+      size: asset ? `${(asset.size / 1024 / 1024).toFixed(1)} MB` : releasesPage ? d.onGithub : releasesChecked ? d.comingSoon : d.checking,
+      url: asset?.browser_download_url || releasesPage,
       event,
     };
   };
-  const tag = release => (release?.tag_name ? d.release.replace('{tag}', release.tag_name) : releasesChecked ? d.noRelease : d.checking);
+  const tag = release => (release?.tag_name ? d.release.replace('{tag}', release.tag_name) : releasesChecked ? d.onGithub : d.checking);
 
   const apps = [
     { id: 'desktop', title: d.desktopTitle, desc: d.desktopDesc, Icon: Monitor, sticker: releases.desktop?.tag_name, status: tag(releases.desktop),
-      binaries: [releaseBinary(releases.desktop, d.windows, ['.exe'], 'download_windows'), releaseBinary(releases.desktop, d.linux, ['.deb'], 'download_linux')] },
+      binaries: [releaseBinary('desktop', d.windows, ['.exe'], 'download_windows'), releaseBinary('desktop', d.linux, ['.deb'], 'download_linux')] },
     { id: 'mobile', title: d.mobileTitle, desc: d.mobileDesc, Icon: Smartphone, sticker: releases.mobile?.tag_name, status: tag(releases.mobile),
-      binaries: [releaseBinary(releases.mobile, d.android, ['.apk'], 'download_android')] },
+      binaries: [releaseBinary('mobile', d.android, ['.apk'], 'download_android')] },
     { id: 'web', title: d.webTitle, desc: d.webDesc, Icon: Globe, status: d.webNote,
       binaries: [{ label: d.webLabel, size: '', url: 'https://app.merchantgo.store', event: 'launch_web_app' }] },
   ];

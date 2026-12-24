@@ -28,3 +28,9 @@ export function I18nProvider({ children }) {
 }
 
 export const useI18n = () => useContext(I18nContext);
+
+// The home page keeps the title from index.html; every other page names itself in the browser tab.
+const HOME_TITLE = typeof document === 'undefined' ? '' : document.title;
+export function usePageTitle(title) {
+  useEffect(() => { document.title = title ? `${title} | MerchantGo` : HOME_TITLE; }, [title]);
+}

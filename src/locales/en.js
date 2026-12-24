@@ -110,8 +110,7 @@ export default {
           "250 menu items, up to 100 staff with Team",
           "Up to 25 locations, with a location switcher and combined reports",
           "Kitchen display",
-          "Whole-location cashout",
-          "Nightly server backups"
+          "Whole-location cashout"
         ]
       }
     ]
@@ -121,7 +120,7 @@ export default {
     "intro": "Use MerchantGo in the browser, or install it on the register and on phones and tablets.",
     "checking": "Checking…",
     "comingSoon": "Coming soon",
-    "noRelease": "No release yet",
+    "onGithub": "Get it on GitHub",
     "release": "Release {tag}",
     "desktopTitle": "Desktop register",
     "desktopDesc": "For the cashier’s computer: register, open tabs, receipts and the end-of-day Z-report.",
@@ -136,5 +135,10 @@ export default {
     "webNote": "Always up to date",
     "warningTitle": "Windows may warn you",
     "disclaimer": "The Windows installer is not code-signed yet, so Windows may show a SmartScreen warning: choose “More info”, then “Run anyway”."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "This address doesn’t match a page on this site.",
+    "home": "Go to the home page"
   }
 };

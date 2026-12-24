@@ -5,7 +5,7 @@ import { TopBar, Footer } from './components/TopBar.jsx';
 import Home from './pages/Home.jsx';
 import Pricing from './pages/Pricing.jsx';
 import Downloads from './pages/Downloads.jsx';
-import { Contact, LegalPage } from './pages/Legal.jsx';
+import { Contact, LegalPage, NotFound } from './pages/Legal.jsx';
 
 export default function App() {
   return (
@@ -19,6 +19,7 @@ export default function App() {
           <Route path="/privacy" element={<LegalPage page="privacy" />} />
           <Route path="/terms" element={<LegalPage page="terms" />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
       <Footer />

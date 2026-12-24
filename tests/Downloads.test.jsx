@@ -25,4 +25,22 @@ describe('Downloads', () => {
     await act(async () => { windows.click(); });
     expect(open).toHaveBeenCalledWith('https://example.test/setup.exe', '_blank', 'noopener,noreferrer');
   });
+
+  it('sends people to the releases page when GitHub refuses the check, and names the tab', async () => {
+    localStorage.setItem('merchantgo.lang', 'en');
+    // An unauthenticated visitor past GitHub's 60 calls an hour gets a 403.
+    globalThis.fetch = vi.fn().mockResolvedValue({ ok: false, status: 403 });
+    const open = vi.spyOn(window, 'open').mockImplementation(() => null);
+
+    const container = document.createElement('div');
+    document.body.appendChild(container);
+    await act(async () => { createRoot(container).render(<MemoryRouter><Downloads /></MemoryRouter>); });
+
+    const android = [...container.querySelectorAll('button')].find(button => button.textContent.includes('Android app'));
+    expect(android.disabled).toBe(false);
+    expect(android.textContent).toContain('Get it on GitHub');
+    await act(async () => { android.click(); });
+    expect(open).toHaveBeenCalledWith('https://github.com/Lumexio/merchantgo-mobile/releases/latest', '_blank', 'noopener,noreferrer');
+    expect(document.title).toBe('Downloads | MerchantGo');
+  });
 });

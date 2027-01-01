@@ -27,6 +27,12 @@ describe('MerchantGo Marketing SPA Suite', () => {
     }
   });
 
+  it('tells visitors the paid plans work with StockMachine, and links to it', () => {
+    const home = renderToString(<MemoryRouter initialEntries={['/']}><App /></MemoryRouter>);
+    expect(home).toContain('Works with StockMachine');
+    expect(home).toContain('href="https://www.stockmachine.online"');
+  });
+
   it('shows the legal pages with the support address, and only plan claims the product keeps', () => {
     const render = route => renderToString(<MemoryRouter initialEntries={[route]}><App /></MemoryRouter>);
     expect(render('/privacy')).toContain('LFPDPPP');

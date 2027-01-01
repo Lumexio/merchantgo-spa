@@ -24,6 +24,9 @@ export default {
     "ctaFree": "Commencer gratuitement",
     "ctaDownload": "Télécharger les apps",
     "freeNote": "Gratuit pour une personne à un comptoir. Sans carte bancaire.",
+    "stockTitle": "Fonctionne avec StockMachine",
+    "stockBody": "Avec les offres payantes, connectez StockMachine : chaque commande payée retire ses ingrédients de votre stock. Les articles que le stock ne couvre plus apparaissent épuisés à la caisse, et le menu affiche le coût et la marge de chaque plat.",
+    "stockCta": "Découvrir StockMachine",
     "featuresTitle": "Ce qu’elle fait",
     "features": [
       {

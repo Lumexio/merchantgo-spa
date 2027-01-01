@@ -24,6 +24,9 @@ export default {
     "ctaFree": "Start free",
     "ctaDownload": "Get the apps",
     "freeNote": "Free for one person at one counter. No card needed.",
+    "stockTitle": "Works with StockMachine",
+    "stockBody": "On paid plans, connect StockMachine and each paid order takes its ingredients out of your stock. Items the stock no longer covers show as sold out at the register, and the menu shows each dish's cost and margin.",
+    "stockCta": "Learn about StockMachine",
     "featuresTitle": "What it does",
     "features": [
       {

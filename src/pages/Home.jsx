@@ -43,6 +43,13 @@ export default function Home() {
           })}
         </div>
       </Window>
+
+      <Window id="stockmachine" title={h.stockTitle}>
+        <p className="page-intro">{h.stockBody}</p>
+        <div className="hero-actions">
+          <a href="https://www.stockmachine.online" className="btn" onClick={() => trackKpi('cta_stockmachine')}>{h.stockCta}</a>
+        </div>
+      </Window>
     </div>
   );
 }

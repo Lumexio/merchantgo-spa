@@ -24,6 +24,9 @@ export default {
     "ctaFree": "Empieza gratis",
     "ctaDownload": "Descarga las apps",
     "freeNote": "Gratis para una persona en un mostrador. Sin tarjeta.",
+    "stockTitle": "Funciona con StockMachine",
+    "stockBody": "En los planes de pago, conecta StockMachine y cada orden pagada descuenta sus ingredientes de tu inventario. Los platillos sin inventario suficiente aparecen agotados en la caja, y el menú muestra el costo y el margen de cada uno.",
+    "stockCta": "Conoce StockMachine",
     "featuresTitle": "Qué hace",
     "features": [
       {

@@ -24,6 +24,9 @@ export default {
     "ctaFree": "無料ではじめる",
     "ctaDownload": "アプリをダウンロード",
     "freeNote": "ひとりで1つのカウンターなら無料。カード登録は不要です。",
+    "stockTitle": "StockMachine と連携",
+    "stockBody": "有料プランでは StockMachine と接続すると、支払い済みの注文ごとに材料が在庫から差し引かれます。在庫が足りないメニューはレジで売り切れと表示され、メニューには各料理の原価と利益率が表示されます。",
+    "stockCta": "StockMachine について",
     "featuresTitle": "できること",
     "features": [
       {
